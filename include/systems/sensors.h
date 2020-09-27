@@ -1,4 +1,4 @@
 #pragma once
 #include "main.h"
 
-Controller controller;
+extern Controller controller;

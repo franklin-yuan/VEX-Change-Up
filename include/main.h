@@ -41,8 +41,6 @@
  */
 #include "okapi/api.hpp"
 //#include "pros/api_legacy.h"
-#include "systems/drive.h"
-#include "systems/sensors.h"
 
 
 /**
@@ -57,6 +55,9 @@
 // using namespace pros::literals;
 using namespace okapi;
 
+
+#include "systems/drive.h"
+#include "systems/sensors.h"
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
  * that they can be called from user code (i.e. calling autonomous from a
