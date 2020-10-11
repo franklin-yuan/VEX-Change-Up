@@ -15,7 +15,7 @@
  */
 void initialize() {
 }
-
+  
 /**
  * Runs while the robot is in the disabled state of Field Management System or
  * the VEX Competition Switch, following either autonomous or opcontrol. When
@@ -63,5 +63,6 @@ void autonomous() {}
 void opcontrol() {
 	while(true){
 		driveControl();
+		intakeControl();
 	}
 }
