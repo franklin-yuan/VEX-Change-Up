@@ -61,6 +61,8 @@ void autonomous() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	//testAuton();
 	while(true){
 		driveControl();
 		intakeControl();
