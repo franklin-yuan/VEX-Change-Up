@@ -14,6 +14,7 @@
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+	pros::lcd::initialize();
 }
   
 /**
@@ -61,10 +62,12 @@ void autonomous() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
+	pros::Task updater(updateBallState, (void*)true, "stateMachine");
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-	//testAuton();
 	while(true){
+		pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());
 		driveControl();
 		intakeControl();
+		pros::delay(20);
 	}
 }

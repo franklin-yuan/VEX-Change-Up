@@ -59,6 +59,7 @@ using namespace okapi;
 #include "systems/drive.hpp"
 #include "systems/sensors.hpp"
 #include "autons/testAuton.hpp"
+#include "systems/ballState.hpp"
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
  * that they can be called from user code (i.e. calling autonomous from a
