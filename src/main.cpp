@@ -15,6 +15,11 @@
  */
 void initialize() {
 	pros::lcd::initialize();
+	gyro.reset();
+	while(gyro.is_calibrating()){
+		pros::delay(5);
+	}
+	//drawAutonSelector();
 }
   
 /**
@@ -46,8 +51,59 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
 
+/*
+void customStafe(double istrafeSpeed, double yaw){
+	double topLeftPower = -1 * istrafeSpeed + yaw;
+	double topRightPower = istrafeSpeed - yaw; 
+	double bottomRightPower = -1 * istrafeSpeed - yaw;
+	double bottomLeftPower = istrafeSpeed + yaw;
+	topLeft.moveVelocity(topLeftPower);
+	topRight.moveVelocity(topRightPower);
+	bottomRight.moveVelocity(bottomRightPower);
+	bottomLeft.moveVelocity(bottomLeftPower);
+}
+*/
+
+void autonomous(){
+	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	pros::delay(4000);
+	//chassisDriveModel->strafeVector(0.6, -0.
+	//gyroTurn(540, 8, 1);
+
+	drive(10, -0.4, false);
+	chassisDriveModel->strafeVector(0.4, -0.6);
+	
+	pros::delay(500);
+ 	drive(27, -0.6, true);
+	gyroTurn(-45, 8, 1);
+	setRollerSpeeds(0,-150);
+	pros::delay(700);
+	setRollerSpeeds(0,0);
+	setIntakeSpeed(200);
+	drive(50, 0.6, false);
+	setRollerSpeeds(200,200);
+	setIntakeSpeed(0);
+	drive(35, 0.7, false);
+	pros::delay(450);
+	setRollerSpeeds(0,0);
+	drive(55, -0.8, false);
+	setIntakeSpeed(0);
+	gyroTurn(0, 8, 1);
+	setIntakeSpeed(-100);
+	pros::delay(400);
+	setIntakeSpeed(0);
+	drive(95, 0.7, true);
+	pros::delay(200);
+	drive(40, 0.7, false);
+	setIntakeSpeed(100);
+	setRollerSpeeds(200,200);
+	pros::delay(400);
+	drive(50, -0.7, false);
+	pros::delay(200);
+	chassisDriveModel->stop();
+	
+}
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
@@ -62,7 +118,8 @@ void autonomous() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	pros::Task updater(updateBallState, (void*)true, "stateMachine");
+	opticalSensor.set_led_pwm(100);
+	pros::Task updater(updateBallState, (void*)false, "stateMachine");
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
 	while(true){
 		pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());

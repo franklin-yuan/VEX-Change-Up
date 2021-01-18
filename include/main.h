@@ -40,6 +40,7 @@
  * You should add more #includes here
  */
 #include "okapi/api.hpp"
+#include "pros/apix.h"
 //#include "pros/api_legacy.h"
 
 
@@ -55,11 +56,13 @@
 // using namespace pros::literals;
 using namespace okapi;
 
+#include "systems/autonselector.hpp"
 #include "systems/intake.hpp"
 #include "systems/drive.hpp"
 #include "systems/sensors.hpp"
 #include "autons/testAuton.hpp"
 #include "systems/ballState.hpp"
+#include "systems/gyro.hpp"
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
  * that they can be called from user code (i.e. calling autonomous from a

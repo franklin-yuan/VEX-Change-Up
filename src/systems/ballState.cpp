@@ -32,7 +32,7 @@ void updateBallState(void* redTeam){
 			if((isRedTeam && !currentState.currentColourRed) || (!isRedTeam && currentState.currentColourRed)){
 				currentState.opticalBallIncorrect = true;
 			}else{
-				currentState.opticalBallIncorrect = false;
+				currentState.opticalBallIncorrect = false; 
 			}
 		}else{
 			currentState.opticalBallIncorrect = false;
@@ -60,7 +60,7 @@ void updateBallState(void* redTeam){
 
 		//Counting error has occured
 		currentState.incorrectBallCount = currentState.incorrectBallCount < 0 ? 0 : currentState.incorrectBallCount;
-
+        pros::lcd::print(1, "Incorrect Ball Count: %d", currentState.incorrectBallCount);
 		pros::delay(20);
 	}
 }

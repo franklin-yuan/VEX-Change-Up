@@ -29,3 +29,33 @@ rightXPosition = controller.getAnalog(ControllerAnalog::rightX);
 
 chassisDriveModel->xArcade(leftXPosition,leftYPosition,rightXPosition);
 }
+
+void drive(int cm, double speed, bool strafe){
+	std::shared_ptr<okapi::AbstractMotor> topLeftMotor = chassisDriveModel->getTopLeftMotor();
+	std::shared_ptr<okapi::AbstractMotor> topRightMotor = chassisDriveModel->getTopRightMotor();
+	std::shared_ptr<okapi::AbstractMotor> bottomRightMotor = chassisDriveModel->getBottomRightMotor();
+	std::shared_ptr<okapi::AbstractMotor> bottomLeftMotor = chassisDriveModel->getBottomLeftMotor();
+	double averageEncoderTicks = 0;
+	topLeftMotor->tarePosition();
+	topRightMotor->tarePosition();
+	bottomRightMotor->tarePosition();
+	bottomLeftMotor->tarePosition();
+
+	double cmConversion = cm/0.038;
+
+	while(averageEncoderTicks < cmConversion){
+		averageEncoderTicks = 
+		(abs(topLeftMotor->getPosition()) + 
+		abs(topRightMotor->getPosition()) + 
+		abs(bottomRightMotor->getPosition()) + 
+		abs(bottomLeftMotor->getPosition())
+		)/4;
+
+		if(strafe){
+			chassisDriveModel->strafe(-speed);
+		}else{
+			chassisDriveModel->forward(speed);
+		}
+	}
+	chassisDriveModel->stop();
+}
