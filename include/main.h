@@ -60,7 +60,8 @@ using namespace okapi;
 #include "systems/intake.hpp"
 #include "systems/drive.hpp"
 #include "systems/sensors.hpp"
-#include "autons/testAuton.hpp"
+#include "autons/blueAutons.hpp"
+#include "autons/redAutons.hpp"
 #include "systems/ballState.hpp"
 #include "systems/gyro.hpp"
 /**
