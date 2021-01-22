@@ -1,7 +1,7 @@
 #include "main.h"
 #include "math.h"
 
-pros::Imu gyro(10);
+pros::Imu gyro(11);
 
 double constrainAngle(double target){
     return atan2(sin(target*PI/180), cos(target*PI/180))*180/PI;

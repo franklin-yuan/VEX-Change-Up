@@ -1,18 +1,16 @@
 #include "main.h"
 
-
 lv_obj_t *label;
-lv_obj_t *recalclabel;
 lv_obj_t *btnRedAuton = lv_btn_create(lv_scr_act(), NULL);
 lv_obj_t *btnBlueAuton = lv_btn_create(lv_scr_act(), NULL);
-lv_obj_t *btnFrontField = lv_btn_create(lv_scr_act(), NULL);
-lv_obj_t *btnBackField = lv_btn_create(lv_scr_act(), NULL);
+lv_obj_t *btnLeftSide = lv_btn_create(lv_scr_act(), NULL);
+lv_obj_t *btnRightSide = lv_btn_create(lv_scr_act(), NULL);
 lv_obj_t *cont = lv_cont_create(lv_scr_act(), NULL);
 lv_obj_t *cb = lv_cb_create(cont, NULL);
-bool autonEnabled;
-bool parkingEnabled;
-bool redAliance;
-bool frontTile;
+bool autonEnabled = true;
+bool doubleGoal = true;
+bool redAliance = true;
+bool rightSide = false;
 
 static lv_res_t autonAliance(lv_obj_t *btn)
 {
@@ -32,20 +30,20 @@ static lv_res_t autonAliance(lv_obj_t *btn)
     return LV_RES_OK; /*Return OK if the button is not deleted*/
 }
 
-static lv_res_t autonFrontBack(lv_obj_t *btn)
+static lv_res_t autonLeftRight(lv_obj_t *btn)
 {
     uint8_t id = lv_obj_get_free_num(btn);
     if (id == 5)
     {
-        lv_btn_set_state(btnFrontField, LV_BTN_STATE_TGL_REL);
-        lv_btn_set_state(btnBackField, LV_BTN_STATE_REL);
-        frontTile = true;
+        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_TGL_REL);
+        lv_btn_set_state(btnRightSide, LV_BTN_STATE_REL);
+        rightSide = true;
     }
     else if (id == 6)
     {
-        lv_btn_set_state(btnBackField, LV_BTN_STATE_TGL_REL);
-        lv_btn_set_state(btnFrontField, LV_BTN_STATE_REL);
-        frontTile = false;
+        lv_btn_set_state(btnRightSide, LV_BTN_STATE_TGL_REL);
+        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_REL);
+        rightSide = false;
     }
     return LV_RES_OK; /*Return OK if the button is not deleted*/
 }
@@ -57,19 +55,19 @@ static lv_res_t enableAuton(lv_obj_t *cb)
     return LV_RES_OK;
 }
 
-static lv_res_t enablePark(lv_obj_t *cb)
+static lv_res_t enableDoubleGoal(lv_obj_t *cb)
 {
-    parkingEnabled = lv_cb_is_checked(cb);
+    doubleGoal = lv_cb_is_checked(cb);
     printf("%s state: %d\n", lv_cb_get_text(cb), lv_cb_is_checked(cb));
     return LV_RES_OK;
 }
  
 void drawAutonSelector()
 {
-    parkingEnabled = true;
+    doubleGoal = true;
     autonEnabled = true;
     redAliance = true;
-    frontTile = true;
+    rightSide = true;
 
     label = lv_label_create(lv_scr_act(), NULL);
     lv_label_set_text(label, "Autonomous Selection");
@@ -100,26 +98,26 @@ void drawAutonSelector()
     //--------------------------------------------------------------------------------------------------------------
 
     label = lv_label_create(lv_scr_act(), NULL);
-    lv_label_set_text(label, "Flag or Cap Selection");
+    lv_label_set_text(label, "Left or Right Selection");
     lv_obj_align(label, NULL, LV_ALIGN_IN_LEFT_MID, 5, 30);
 
-    lv_obj_align(btnFrontField, NULL, LV_ALIGN_IN_BOTTOM_LEFT, 10, 20);
-    lv_obj_set_free_num(btnFrontField, 5); /*Set a unique number for the button*/
-    lv_btn_set_action(btnFrontField, LV_BTN_ACTION_CLICK, autonFrontBack);
-    lv_obj_set_size(btnFrontField, LV_HOR_RES / 3, LV_VER_RES / 6);
-    lv_btn_set_state(btnFrontField, LV_BTN_STATE_TGL_REL); /*Set toggled state*/
+    lv_obj_align(btnLeftSide, NULL, LV_ALIGN_IN_BOTTOM_LEFT, 10, 20);
+    lv_obj_set_free_num(btnLeftSide, 5); /*Set a unique number for the button*/
+    lv_btn_set_action(btnLeftSide, LV_BTN_ACTION_CLICK, autonLeftRight);
+    lv_obj_set_size(btnLeftSide, LV_HOR_RES / 3, LV_VER_RES / 6);
+    lv_btn_set_state(btnLeftSide, LV_BTN_STATE_TGL_REL); /*Set toggled state*/
 
-    label = lv_label_create(btnFrontField, NULL);
-    lv_label_set_text(label, "FLAGS");
+    label = lv_label_create(btnLeftSide, NULL);
+    lv_label_set_text(label, "LEFT");
 
-    lv_obj_align(btnBackField, NULL, LV_ALIGN_IN_BOTTOM_RIGHT, -165, 20);
-    lv_btn_set_action(btnBackField, LV_BTN_ACTION_CLICK, autonFrontBack);
-    lv_obj_set_size(btnBackField, LV_HOR_RES / 3, LV_VER_RES / 6);
-    lv_btn_set_state(btnBackField, LV_BTN_STATE_REL); /*Set toggled state*/
-    lv_obj_set_free_num(btnBackField, 6);             /*Set a unique number for the button*/
+    lv_obj_align(btnRightSide, NULL, LV_ALIGN_IN_BOTTOM_RIGHT, -165, 20);
+    lv_btn_set_action(btnRightSide, LV_BTN_ACTION_CLICK, autonLeftRight);
+    lv_obj_set_size(btnRightSide, LV_HOR_RES / 3, LV_VER_RES / 6);
+    lv_btn_set_state(btnRightSide, LV_BTN_STATE_REL); /*Set toggled state*/
+    lv_obj_set_free_num(btnRightSide, 6);             /*Set a unique number for the button*/
 
-    label = lv_label_create(btnBackField, NULL);
-    lv_label_set_text(label, "CAPS");
+    label = lv_label_create(btnRightSide, NULL);
+    lv_label_set_text(label, "RIGHT");
 
     //--------------------------------------------------------------------------------------------------------------
 
@@ -128,7 +126,7 @@ void drawAutonSelector()
     lv_obj_align(label, NULL, LV_ALIGN_IN_RIGHT_MID, -20, -60);
 
     label = lv_label_create(lv_scr_act(), NULL);
-    lv_label_set_text(label, "Parking");
+    lv_label_set_text(label, "Double");
     lv_obj_align(label, NULL, LV_ALIGN_IN_RIGHT_MID, -23, 30);
 
     /********************************************
@@ -162,7 +160,7 @@ void drawAutonSelector()
 
     cb = lv_cb_create(cont, NULL);
     lv_cb_set_text(cb, "");
-    lv_cb_set_action(cb, enablePark);
+    lv_cb_set_action(cb, enableDoubleGoal);
 
     lv_cb_set_checked(cb, true);
 

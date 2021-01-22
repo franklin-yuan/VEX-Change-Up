@@ -13,12 +13,23 @@
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
+
+bool debugEnabled = false;
+
 void initialize() {
+	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	opticalSensor.set_led_pwm(100);
+
+	if(debugEnabled){
+		pros::lcd::initialize();
+	}else{
+		drawAutonSelector();
+	}
+
 	gyro.reset();
 	while(gyro.is_calibrating()){
 		pros::delay(50);
 	}
-	//drawAutonSelector();
 }
   
 /**
@@ -53,12 +64,27 @@ void competition_initialize() {}
 
 
 void autonomous(){
-	pros::lcd::initialize();
-	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-	pros::delay(2700);
+	pros::delay(4000);
+	gyroDrive(200, 100, false, 0, 5);
+	/*
 	uint32_t startTime = pros::millis();
-	blueLeft(true);
+	if(autonEnabled){
+		if(redAliance){
+			if(rightSide){
+				redRight();
+			}else{
+				redLeft();
+			}
+		}else{
+			if(rightSide){
+				blueRight();
+			}else{
+				blueLeft();
+			}
+		}
+	}
 	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
+	*/
 }
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -74,10 +100,12 @@ void autonomous(){
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	pros::lcd::initialize();
-	opticalSensor.set_led_pwm(100);
-	pros::Task updater(updateBallState, (void*)true, "stateMachine");
-	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	if(redAliance){
+		pros::Task updater(updateBallState, (void*)true, "stateMachine");
+	}else{
+		pros::Task updater(updateBallState, (void*)false, "stateMachine");
+	}
+	
 	while(true){
 		pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());
 		driveControl();

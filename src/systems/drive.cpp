@@ -5,7 +5,7 @@ float leftYPosition;
 float rightXPosition;
 
 std::shared_ptr<okapi::OdomChassisController> xChassis = ChassisControllerBuilder()
-    .withMotors(1,-2,-3,4)
+    .withMotors(12,-13,-14,15)
     .withDimensions(AbstractMotor::gearset::green, {{3.25_in, 28.5_cm}, imev5GreenTPR})
     .withOdometry()
     .buildOdometry();
@@ -58,4 +58,54 @@ void drive(int cm, double speed, bool strafe){
 		}
 	}
 	chassisDriveModel->stop();
+}
+
+void gyroDrive(int cm, double speed, bool strafe, double targetAngle, double kP){
+  std::shared_ptr<okapi::AbstractMotor> topLeftMotor = chassisDriveModel->getTopLeftMotor();
+	std::shared_ptr<okapi::AbstractMotor> topRightMotor = chassisDriveModel->getTopRightMotor();
+	std::shared_ptr<okapi::AbstractMotor> bottomRightMotor = chassisDriveModel->getBottomRightMotor();
+	std::shared_ptr<okapi::AbstractMotor> bottomLeftMotor = chassisDriveModel->getBottomLeftMotor();
+	double averageEncoderTicks = 0;
+  double cmConversion = cm/0.038;
+  double error = 0;
+  double constrainedError = 0;
+	topLeftMotor->tarePosition();
+	topRightMotor->tarePosition();
+	bottomRightMotor->tarePosition();
+	bottomLeftMotor->tarePosition();
+
+  while(averageEncoderTicks < cmConversion){
+    //Recalculate average encoder ticks
+    averageEncoderTicks = 
+		(abs(topLeftMotor->getPosition()) + 
+		abs(topRightMotor->getPosition()) + 
+		abs(bottomRightMotor->getPosition()) + 
+		abs(bottomLeftMotor->getPosition())
+		)/4;
+
+    error = targetAngle - gyro.get_heading();
+    constrainedError = constrainAngle(error);
+
+    if(strafe){
+      double topLeftSpeed = speed + constrainedError/360*200*kP;
+      double bottomLeftSpeed = -speed - constrainedError/360*200*kP;
+      double topRightSpeed = -speed + constrainedError/360*200*kP;
+      double bottomRightSpeed = speed - constrainedError/360*200*kP;
+
+      topLeftMotor->moveVelocity(topLeftSpeed);
+      bottomLeftMotor->moveVelocity(bottomLeftSpeed);
+      topRightMotor->moveVelocity(topRightSpeed);
+      bottomRightMotor->moveVelocity(bottomRightSpeed);
+
+    }else{
+      double leftSpeed = speed + constrainedError/360*200*kP;
+      double rightSpeed = speed - constrainedError/360*200*kP;
+
+      topLeftMotor->moveVelocity(leftSpeed);
+      bottomLeftMotor->moveVelocity(leftSpeed);
+      topRightMotor->moveVelocity(rightSpeed);
+      bottomRightMotor->moveVelocity(rightSpeed);
+    }
+  }
+  chassisDriveModel->stop();
 }

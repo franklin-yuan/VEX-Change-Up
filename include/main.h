@@ -64,6 +64,7 @@ using namespace okapi;
 #include "autons/redAutons.hpp"
 #include "systems/ballState.hpp"
 #include "systems/gyro.hpp"
+
 /**
  * Prototypes for the competition control tasks are redefined here to ensure
  * that they can be called from user code (i.e. calling autonomous from a

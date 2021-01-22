@@ -1,10 +1,10 @@
 #include "main.h"
 
 
-Motor leftIntake(5);
-Motor rightIntake(-6);
-Motor topRollers(7);
-Motor bottomRollers(-8);
+Motor leftIntake(16);
+Motor rightIntake(-17);
+Motor topRollers(19);
+Motor bottomRollers(-18);
 
 extern ballStateMachine currentState;
 
@@ -19,22 +19,15 @@ void setRollerSpeeds(int topSpeed, int bottomSpeed){
 }
 
 void intakeControl(){
-	//Was the X or B button previously used?
-	bool filterModified = false;
 
 	//Ignore Sorting
 	if(controller.getDigital(ControllerDigital::R1) && controller.getDigital(ControllerDigital::X)){
-		filterModified = true;
 		setIntakeSpeed(200);
 		setRollerSpeeds(200, 200);
+		currentState.incorrectBallCount = 0;
 	}
 	//Intake, sorting
 	else if(controller.getDigital(ControllerDigital::R1) && controller.getDigital(ControllerDigital::B)){
-
-        if(filterModified){
-			currentState.incorrectBallCount = 0;
-			filterModified = false;
-		}
 		if(currentState.incorrectBallCount > 0){
 			setIntakeSpeed(200);
 			setRollerSpeeds(-200, 200);
@@ -45,8 +38,6 @@ void intakeControl(){
 	}
 	//Intake, with stopping
 	else if(controller.getDigital(ControllerDigital::R1)){
-
-        filterModified = true;
 		if(currentState.ballTop && currentState.ballDetectedOptical){
 			setIntakeSpeed(200);
 			setRollerSpeeds(0, 0);
@@ -57,31 +48,35 @@ void intakeControl(){
             setIntakeSpeed(200);
             setRollerSpeeds(200, 200);
         }
+		currentState.incorrectBallCount = 0;
 	}
 	//Intake Reversed
 	else if(controller.getDigital(ControllerDigital::R2)){
-		filterModified = true;
 		setIntakeSpeed(-200);
 		setRollerSpeeds(-200, -200);
+		currentState.incorrectBallCount = 0;
 	}
     else if(controller.getDigital(ControllerDigital::L1)){
         setIntakeSpeed(0);
         setRollerSpeeds(200, 200);
+		currentState.incorrectBallCount = 0;
     }
     else if(controller.getDigital(ControllerDigital::L2)){
         setIntakeSpeed(0);
         setRollerSpeeds(-200, -200);
+		currentState.incorrectBallCount = 0;
     }
 	//Discard
 	else if(controller.getDigital(ControllerDigital::down)){
-		filterModified = true;
 		setIntakeSpeed(200);
 		setRollerSpeeds(-200, 200);
+		currentState.incorrectBallCount = 0;
 	}
 	//Stop
 	else{
 		setIntakeSpeed(0);
 		setRollerSpeeds(0, 0);
+		currentState.incorrectBallCount = 0;
 	}
 }
 

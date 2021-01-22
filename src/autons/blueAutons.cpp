@@ -1,6 +1,6 @@
 #include "main.h"
 
-void blueRight(bool doubleGoal){
+void blueRight(){
 	drive(10, -0.4, false);
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
@@ -37,7 +37,7 @@ void blueRight(bool doubleGoal){
 	chassisDriveModel->stop();
 }
 
-void blueLeft(bool doubleGoal){
+void blueLeft(){
     drive(10, -0.4, false);
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);

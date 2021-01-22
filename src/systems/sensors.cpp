@@ -1,7 +1,7 @@
 #include "main.h"
 
 Controller controller;
-pros::ADIAnalogIn topLineSensor('G');
-pros::ADIAnalogIn topLineSensor2('F');
+pros::ADIAnalogIn topLineSensor('A');
+pros::ADIAnalogIn topLineSensor2('B');
 pros::ADIAnalogIn backLineSensor('H');
-pros::Optical opticalSensor(9);
+pros::Optical opticalSensor(20);
