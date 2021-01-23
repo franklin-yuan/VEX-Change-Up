@@ -6,6 +6,8 @@ Motor rightIntake(-17);
 Motor topRollers(19);
 Motor bottomRollers(-18);
 
+bool sensorStopAuton = false;
+
 extern ballStateMachine currentState;
 
 void setIntakeSpeed(int speed) {
@@ -79,4 +81,37 @@ void intakeControl(){
 		currentState.incorrectBallCount = 0;
 	}
 }
+
+void foldOut(){
+	sensorStopAuton = true;
+	while(!currentState.ballTop){
+		pros::delay(5);
+	}
+	sensorStopAuton = false;
+	setRollerSpeeds(200, 0);
+	pros::delay(200);
+	setRollerSpeeds(-200,0);
+	pros::delay(400);
+	setRollerSpeeds(0,0);
+}
+
+void intakeSensorStop(void*){
+	while(true){
+		if(sensorStopAuton){
+			if(currentState.ballTop && currentState.ballDetectedOptical){
+				setIntakeSpeed(200);
+				setRollerSpeeds(0, 0);
+			}else if(currentState.ballTop){
+				setIntakeSpeed(200);
+			setRollerSpeeds(0, 200);
+			}else{
+            	setIntakeSpeed(200);
+            	setRollerSpeeds(200, 200);
+       		 }
+		}
+		pros::delay(50);
+	}
+}
+
+pros::Task sensorStop(intakeSensorStop);
 

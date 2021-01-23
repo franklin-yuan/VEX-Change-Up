@@ -1,36 +1,36 @@
 #include "main.h"
 
 void blueRight(){
-	drive(10, -0.4, false);
+	gyroDrive(10, -0.4, false, 0, 5);
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
- 	drive(27, -0.6, true);
+ 	gyroDrive(27, -0.6, true, -45, 5);
 	gyroTurn(-45, 8, 1);
 	setRollerSpeeds(0,-150);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
 	setIntakeSpeed(200);
-	drive(47, 0.6, false);
+	gyroDrive(45, 0.6, false, -45, 5);
 	setRollerSpeeds(200,200);
 	setIntakeSpeed(0);
-	drive(32, 0.7, false);
+	gyroDrive(32, 0.7, false, -45, 5);
 	pros::delay(450);
 	setRollerSpeeds(0,0);
 	setIntakeSpeed(0);
-	drive(55, -0.8, false);
+	gyroDrive(55, -0.8, false, -45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        drive(93, 0.7, true);
+        gyroDrive(93, 0.7, true, 0, 5);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
-        drive(40, 0.7, false);
+        gyroDrive(40, 0.7, false, 0, 5);
         setIntakeSpeed(100);
         setRollerSpeeds(200,200);
         pros::delay(290);
         setIntakeSpeed(0);
         pros::delay(1500);
-        drive(50, -0.7, false);
+        gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);
         setRollerSpeeds(0,0);
     }
@@ -38,36 +38,36 @@ void blueRight(){
 }
 
 void blueLeft(){
-    drive(10, -0.4, false);
+    gyroDrive(10, -0.4, false, 0, 5);
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);
- 	drive(27, 0.6, true);
+ 	gyroDrive(27, 0.6, true, 45, 5);
 	gyroTurn(45, 8, 1);
 	setRollerSpeeds(0,-150);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
 	setIntakeSpeed(200);
-	drive(47, 0.6, false);
+	gyroDrive(45, 0.6, false, 45, 5);
 	setRollerSpeeds(200,200);
 	setIntakeSpeed(0);
-	drive(32, 0.7, false);
+	gyroDrive(32, 0.7, false, 45, 5);
 	pros::delay(450);
 	setRollerSpeeds(0,0);
 	setIntakeSpeed(0);
-	drive(55, -0.8, false);
+	gyroDrive(55, -0.8, false, 45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        drive(93, -0.7, true);
+        gyroDrive(93, -0.7, true, 0, 5);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
-        drive(40, 0.7, false);
+        gyroDrive(40, 0.7, false, 0, 5);
         setIntakeSpeed(100);
         setRollerSpeeds(200,200);
         pros::delay(290);
         setIntakeSpeed(0);
         pros::delay(1500);
-        drive(50, -0.7, false);
+        gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);
         setRollerSpeeds(0,0);
     }

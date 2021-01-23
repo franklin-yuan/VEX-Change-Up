@@ -64,11 +64,6 @@ static lv_res_t enableDoubleGoal(lv_obj_t *cb)
  
 void drawAutonSelector()
 {
-    doubleGoal = true;
-    autonEnabled = true;
-    redAliance = true;
-    rightSide = true;
-
     label = lv_label_create(lv_scr_act(), NULL);
     lv_label_set_text(label, "Autonomous Selection");
     lv_obj_align(label, NULL, LV_ALIGN_IN_TOP_MID, 0, 15);
@@ -102,7 +97,7 @@ void drawAutonSelector()
     lv_obj_align(label, NULL, LV_ALIGN_IN_LEFT_MID, 5, 30);
 
     lv_obj_align(btnLeftSide, NULL, LV_ALIGN_IN_BOTTOM_LEFT, 10, 20);
-    lv_obj_set_free_num(btnLeftSide, 5); /*Set a unique number for the button*/
+    lv_obj_set_free_num(btnLeftSide, 6); /*Set a unique number for the button*/
     lv_btn_set_action(btnLeftSide, LV_BTN_ACTION_CLICK, autonLeftRight);
     lv_obj_set_size(btnLeftSide, LV_HOR_RES / 3, LV_VER_RES / 6);
     lv_btn_set_state(btnLeftSide, LV_BTN_STATE_TGL_REL); /*Set toggled state*/
@@ -114,7 +109,7 @@ void drawAutonSelector()
     lv_btn_set_action(btnRightSide, LV_BTN_ACTION_CLICK, autonLeftRight);
     lv_obj_set_size(btnRightSide, LV_HOR_RES / 3, LV_VER_RES / 6);
     lv_btn_set_state(btnRightSide, LV_BTN_STATE_REL); /*Set toggled state*/
-    lv_obj_set_free_num(btnRightSide, 6);             /*Set a unique number for the button*/
+    lv_obj_set_free_num(btnRightSide, 5);             /*Set a unique number for the button*/
 
     label = lv_label_create(btnRightSide, NULL);
     lv_label_set_text(label, "RIGHT");

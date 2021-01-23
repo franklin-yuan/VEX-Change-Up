@@ -62,10 +62,18 @@ void competition_initialize() {}
  * from where it left off.
  */
 
+bool taskStarted = false;
 
 void autonomous(){
 	pros::delay(4000);
-	gyroDrive(200, 100, false, 0, 5);
+	if(redAliance){
+		pros::Task updater(updateBallState, (void*)true, "stateMachine");
+		taskStarted = true;
+	}else{
+		pros::Task updater(updateBallState, (void*)false, "stateMachine");
+		taskStarted = true;
+	}
+	skills();
 	/*
 	uint32_t startTime = pros::millis();
 	if(autonEnabled){
@@ -100,12 +108,15 @@ void autonomous(){
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	if(redAliance){
-		pros::Task updater(updateBallState, (void*)true, "stateMachine");
-	}else{
-		pros::Task updater(updateBallState, (void*)false, "stateMachine");
+	if(!taskStarted){
+		if(redAliance){
+			pros::Task updater(updateBallState, (void*)true, "stateMachine");
+			taskStarted = true;
+		}else{
+			pros::Task updater(updateBallState, (void*)false, "stateMachine");
+			taskStarted = true;
+		}
 	}
-	
 	while(true){
 		pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());
 		driveControl();
