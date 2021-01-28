@@ -14,7 +14,7 @@
  * to keep execution time for this mode under a few seconds.
  */
 
-bool debugEnabled = false;
+bool debugEnabled = true;
 
 void initialize() {
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
@@ -73,7 +73,9 @@ void autonomous(){
 		pros::Task updater(updateBallState, (void*)false, "stateMachine");
 		taskStarted = true;
 	}
+	uint32_t startTime = pros::millis();
 	skills();
+	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
 	/*
 	uint32_t startTime = pros::millis();
 	if(autonEnabled){

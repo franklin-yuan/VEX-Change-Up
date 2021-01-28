@@ -83,21 +83,20 @@ void intakeControl(){
 }
 
 void foldOut(){
-	sensorStopAuton = true;
-	while(!currentState.ballTop){
-		pros::delay(5);
+	while(topLineSensor.get_value() > 1900){
+		setRollerSpeeds(200, 200);
 	}
-	sensorStopAuton = false;
-	setRollerSpeeds(200, 0);
-	pros::delay(200);
+	pros::delay(100);
 	setRollerSpeeds(-200,0);
-	pros::delay(400);
+	pros::delay(300);
 	setRollerSpeeds(0,0);
 }
 
 void intakeSensorStop(void*){
+	bool running = false;
 	while(true){
 		if(sensorStopAuton){
+			running = true;
 			if(currentState.ballTop && currentState.ballDetectedOptical){
 				setIntakeSpeed(200);
 				setRollerSpeeds(0, 0);
@@ -108,6 +107,12 @@ void intakeSensorStop(void*){
             	setIntakeSpeed(200);
             	setRollerSpeeds(200, 200);
        		 }
+		}else{
+			if(running){
+				setIntakeSpeed(0);
+				setRollerSpeeds(0, 0);
+				running = false;
+			}
 		}
 		pros::delay(50);
 	}
