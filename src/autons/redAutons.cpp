@@ -9,6 +9,7 @@ void redRight(){
 	setRollerSpeeds(0,-150);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
+	foldOut();
 	setIntakeSpeed(200);
 	gyroDrive(45, 0.6, false, -45, 5);
 	setRollerSpeeds(200,200);
@@ -46,6 +47,7 @@ void redLeft(){
 	setRollerSpeeds(0,-150);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
+	foldOut();
 	setIntakeSpeed(200);
 	gyroDrive(45, 0.6, false, 45, 5);
 	setRollerSpeeds(200,200);
