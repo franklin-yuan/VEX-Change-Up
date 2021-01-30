@@ -74,7 +74,7 @@ void autonomous(){
 		taskStarted = true;
 	}
 	uint32_t startTime = pros::millis();
-	blueLeft();
+	skills();
 	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
 	/*
 	uint32_t startTime = pros::millis();

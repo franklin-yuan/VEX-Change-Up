@@ -23,11 +23,22 @@ std::shared_ptr<AsyncMotionProfileController> profileController =
 std::shared_ptr<okapi::XDriveModel> chassisDriveModel = std::dynamic_pointer_cast<XDriveModel>(xChassis->getModel());
 
 void driveControl() {
-leftXPosition = controller.getAnalog(ControllerAnalog::leftX);
-leftYPosition = controller.getAnalog(ControllerAnalog::leftY);
-rightXPosition = controller.getAnalog(ControllerAnalog::rightX);
+  leftXPosition = controller.getAnalog(ControllerAnalog::leftX);
+  leftYPosition = controller.getAnalog(ControllerAnalog::leftY);
+  rightXPosition = controller.getAnalog(ControllerAnalog::rightX);
 
-chassisDriveModel->xArcade(leftXPosition,leftYPosition,rightXPosition);
+  chassisDriveModel->xArcade(leftXPosition,leftYPosition,rightXPosition);
+
+  bool vibrate = 
+  chassisDriveModel->getTopLeftMotor()->isOverTemp() || chassisDriveModel->getTopLeftMotor()->isOverCurrent() ||
+  chassisDriveModel->getTopRightMotor()->isOverTemp() || chassisDriveModel->getTopRightMotor()->isOverCurrent() ||
+  chassisDriveModel->getBottomLeftMotor()->isOverTemp() || chassisDriveModel->getBottomRightMotor()->isOverCurrent() ||
+  chassisDriveModel->getBottomRightMotor()->isOverTemp() || chassisDriveModel->getBottomRightMotor()->isOverCurrent();
+
+  if(vibrate){
+    //controller.rumble('... ... ');
+  }
+
 }
 
 void drive(int cm, double speed, bool strafe){
