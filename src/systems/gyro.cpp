@@ -21,9 +21,9 @@ void gyroTurn(double targetAngle, double kp, double kd){
         derivative = constrainAngle(mappedError-lastError);
         chassisDriveModel->rotate(mappedError/360*kp+derivative/360*kd);
         lastError = mappedError;
-        targetCounter = abs(mappedError) <= 1.2 ? targetCounter + 1 : 0;    
-        pros::lcd::print(2, "Mapped Error = %.5f", mappedError);
-        pros::lcd::print(3, "current Angle: %.5f", gyro.get_heading());
+        targetCounter = fabs(mappedError) <= 1.2 ? targetCounter + 1 : 0;    
+        pros::lcd::print(2, "Mapped Error: %.5f", mappedError);
+        pros::lcd::print(3, "Current Angle: %.5f", gyro.get_heading());
         pros::delay(10);
     }
     chassisDriveModel->stop();

@@ -14,18 +14,10 @@
  * to keep execution time for this mode under a few seconds.
  */
 
-bool debugEnabled = true;
+bool debugEnabled = false;
+bool skillsEnabled = false;
 
 void initialize() {
-	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-	opticalSensor.set_led_pwm(100);
-
-	if(debugEnabled){
-		pros::lcd::initialize();
-	}else{
-		drawAutonSelector();
-	}
-
 	gyro.reset();
 	while(gyro.is_calibrating()){
 		pros::delay(50);
@@ -48,7 +40,15 @@ void disabled() {}
  * This task will exit when the robot is enabled and autonomous or opcontrol
  * starts.
  */
-void competition_initialize() {}
+void competition_initialize() {
+	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	opticalSensor.set_led_pwm(100);
+	if(debugEnabled){
+		pros::lcd::initialize();
+	}else{
+		drawAutonSelector();
+	}
+}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -65,7 +65,7 @@ void competition_initialize() {}
 bool taskStarted = false;
 
 void autonomous(){
-	pros::delay(4000);
+	//pros::delay(4000);
 	if(redAliance){
 		pros::Task updater(updateBallState, (void*)true, "stateMachine");
 		taskStarted = true;
@@ -74,27 +74,26 @@ void autonomous(){
 		taskStarted = true;
 	}
 	uint32_t startTime = pros::millis();
-	skills();
-	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
-	/*
-	uint32_t startTime = pros::millis();
-	if(autonEnabled){
-		if(redAliance){
-			if(rightSide){
-				redRight();
+	if(skillsEnabled){
+		skills();
+	}else{
+		if(autonEnabled){
+			if(redAliance){
+				if(rightSide){
+					redRight();
+				}else{
+					redLeft();
+				}
 			}else{
-				redLeft();
-			}
-		}else{
-			if(rightSide){
-				blueRight();
-			}else{
-				blueLeft();
+				if(rightSide){
+					blueRight();
+				}else{
+					blueLeft();
+				}
 			}
 		}
 	}
 	pros::lcd::print(0, "Auton Time: %d", pros::millis()-startTime);
-	*/
 }
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -120,7 +119,7 @@ void opcontrol() {
 		}
 	}
 	while(true){
-		pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());
+		//pros::lcd::print(0, "Distance %d", opticalSensor.get_proximity());
 		driveControl();
 		intakeControl();
 		pros::delay(20);
