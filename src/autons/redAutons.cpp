@@ -78,6 +78,7 @@ void redLeft(){
         gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);
         setRollerSpeeds(0,0);
+		xChassis->stop();
     }
 	chassisDriveModel->stop();
 }

@@ -25,16 +25,6 @@ void initialize() {
 	while(gyro.is_calibrating()){
 		pros::delay(50);
 	}
-	if(testAuton){
-		if(redAliance){
-			pros::Task updater(updateBallState, (void*)true, "stateMachine");
-			taskStarted = true;
-		}else{
-			pros::Task updater(updateBallState, (void*)false, "stateMachine");
-			taskStarted = true;
-		}
-		redRightTriple();
-	}
 }
   
 /**
@@ -85,6 +75,9 @@ void autonomous(){
 	uint32_t startTime = pros::millis();
 	if(skillsEnabled){
 		skills();
+	}else if(testAuton){
+		//WHATEVER AUTON TO TEST
+		redRight();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
