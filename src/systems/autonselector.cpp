@@ -35,14 +35,14 @@ static lv_res_t autonLeftRight(lv_obj_t *btn)
     uint8_t id = lv_obj_get_free_num(btn);
     if (id == 5)
     {
-        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_TGL_REL);
-        lv_btn_set_state(btnRightSide, LV_BTN_STATE_REL);
+        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_REL);
+        lv_btn_set_state(btnRightSide, LV_BTN_STATE_TGL_REL);
         rightSide = true;
     }
     else if (id == 6)
     {
-        lv_btn_set_state(btnRightSide, LV_BTN_STATE_TGL_REL);
-        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_REL);
+        lv_btn_set_state(btnRightSide, LV_BTN_STATE_REL);
+        lv_btn_set_state(btnLeftSide, LV_BTN_STATE_TGL_REL);
         rightSide = false;
     }
     return LV_RES_OK; /*Return OK if the button is not deleted*/

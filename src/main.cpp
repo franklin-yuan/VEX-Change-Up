@@ -13,14 +13,27 @@
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
-
+bool taskStarted = false;
 bool debugEnabled = false;
 bool skillsEnabled = false;
+bool testAuton = true;
 
 void initialize() {
+	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
+	opticalSensor.set_led_pwm(100);
 	gyro.reset();
 	while(gyro.is_calibrating()){
 		pros::delay(50);
+	}
+	if(testAuton){
+		if(redAliance){
+			pros::Task updater(updateBallState, (void*)true, "stateMachine");
+			taskStarted = true;
+		}else{
+			pros::Task updater(updateBallState, (void*)false, "stateMachine");
+			taskStarted = true;
+		}
+		redRightTriple();
 	}
 }
   
@@ -41,8 +54,6 @@ void disabled() {}
  * starts.
  */
 void competition_initialize() {
-	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
-	opticalSensor.set_led_pwm(100);
 	if(debugEnabled){
 		pros::lcd::initialize();
 	}else{
@@ -61,8 +72,6 @@ void competition_initialize() {
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-
-bool taskStarted = false;
 
 void autonomous(){
 	//pros::delay(4000);
