@@ -13,17 +13,19 @@ void blueRight(){
 	foldOut();
 	pros::delay(200);
 	setIntakeSpeed(200);
-	gyroDrive(45, 0.6, false, -45, 5);
+	sensorStopAuton = true;
+	gyroDrive(50, 0.6, false, -45, 5);
+	sensorStopAuton = false;
+	gyroDrive(23, 0.6, false, -45, 5);
 	setRollerSpeeds(200,200);
+	setIntakeSpeed(200);
+	pros::delay(600);
 	setIntakeSpeed(0);
-	gyroDrive(32, 0.7, false, -45, 5);
-	pros::delay(450);
 	setRollerSpeeds(0,0);
-	setIntakeSpeed(0);
 	gyroDrive(55, -0.8, false, -45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        gyroDrive(93, 0.7, true, 0, 5);
+        gyroDrive(97, 0.7, true, 0, 5);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
@@ -40,12 +42,14 @@ void blueRight(){
 	chassisDriveModel->stop();
 }
 
+
+
 void blueLeft(){
 	gyroDrive(10, -0.4, false, 0, 5);
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(27, 0.6, true, 45, 5);
+ 	gyroDrive(27, -0.6, true, 45, 5);
 	gyroTurn(45, 8, 1);
 	setRollerSpeeds(0,-200);
 	pros::delay(500);
@@ -53,17 +57,19 @@ void blueLeft(){
 	foldOut();
 	pros::delay(200);
 	setIntakeSpeed(200);
-	gyroDrive(45, 0.6, false, 45, 5);
+	sensorStopAuton = true;
+	gyroDrive(50, 0.6, false, 45, 5);
+	sensorStopAuton = false;
+	gyroDrive(23, 0.6, false, 45, 5);
 	setRollerSpeeds(200,200);
+	setIntakeSpeed(200);
+	pros::delay(600);
 	setIntakeSpeed(0);
-	gyroDrive(32, 0.7, false, 45, 5);
-	pros::delay(450);
 	setRollerSpeeds(0,0);
-	setIntakeSpeed(0);
 	gyroDrive(55, -0.8, false, 45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        gyroDrive(93, -0.7, true, 0, 5);
+        gyroDrive(97, -0.7, true, 0, 5);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
@@ -76,9 +82,12 @@ void blueLeft(){
         gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);
         setRollerSpeeds(0,0);
+		xChassis->stop();
     }
 	chassisDriveModel->stop();
 }
+
+
 
 void blueLeftTriple(){
     gyroDrive(10, -1, false, 0, 5);
