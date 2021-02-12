@@ -16,7 +16,7 @@
 bool taskStarted = false;
 bool debugEnabled = false;
 bool skillsEnabled = false;
-bool testAuton = true;
+bool testAuton = false;
 
 void initialize() {
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
@@ -77,7 +77,7 @@ void autonomous(){
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		redRight();
+		skills();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
