@@ -49,7 +49,7 @@ void blueLeft(){
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(27, -0.6, true, 45, 5);
+ 	gyroDrive(27, 0.6, true, 45, 5);
 	gyroTurn(45, 8, 1);
 	setRollerSpeeds(0,-200);
 	pros::delay(500);
