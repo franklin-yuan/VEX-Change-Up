@@ -99,8 +99,8 @@ void gyroDrive(int cm, double speed, bool strafe, double targetAngle, double kP)
 
     if(strafe){
       double topLeftSpeed = speed*200 + constrainedError/360*200*kP;
-      double bottomLeftSpeed = -speed*200 - constrainedError/360*200*kP;
-      double topRightSpeed = -speed*200 + constrainedError/360*200*kP;
+      double bottomLeftSpeed = -speed*200 + constrainedError/360*200*kP;
+      double topRightSpeed = -speed*200 - constrainedError/360*200*kP;
       double bottomRightSpeed = speed*200 - constrainedError/360*200*kP;
 
       topLeftMotor->moveVelocity(topLeftSpeed);
