@@ -105,7 +105,7 @@ void intakeSensorStop(void*){
 			setRollerSpeeds(0, 200);
 			}else{
             	setIntakeSpeed(200);
-            	setRollerSpeeds(200, 200);
+            	setRollerSpeeds(150, 200);
        		 }
 		}else{
 			if(running){

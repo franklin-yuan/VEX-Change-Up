@@ -86,9 +86,10 @@ void skills(){
     gyroTurn(135, 8,1);
     gyroDrive(26, -0.6, true, 135, 1);
     //drives to third goal
-    gyroDrive(70, 0.6, false, 135, 1);
-    //setRollerSpeeds(0,0);
+    gyroDrive(35, 0.6, false, 135, 1);
     sensorStopAuton = false;
+    gyroDrive(35, 0.6, false, 135, 1);
+    //setRollerSpeeds(0,0);
     setIntakeSpeed(200);
     setRollerSpeeds(200,200);
     pros::delay(900);
@@ -170,7 +171,7 @@ void skills(){
     gyroDrive(25,0.6,false,-90,1);
     setIntakeSpeed(200);
     setRollerSpeeds(200,200);
-    pros::delay(500);
+    pros::delay(800);
     setIntakeSpeed(0);
     pros::delay(700);
     setRollerSpeeds(0,0);

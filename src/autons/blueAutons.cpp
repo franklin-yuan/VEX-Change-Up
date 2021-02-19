@@ -1,12 +1,13 @@
 #include "main.h"
 
 void blueRight(){
-	gyroDrive(10, -0.4, false, 0, 5);
+	gyroDrive(30, -0.4, false, 0, 5);
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(27, -0.6, true, -45, 5);
+ 	gyroDrive(4, -0.6, true, -45, 5);
 	gyroTurn(-45, 8, 1);
+	gyroDrive(10,-1,false,45,3);
 	setRollerSpeeds(0,-200);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
@@ -14,18 +15,18 @@ void blueRight(){
 	pros::delay(200);
 	setIntakeSpeed(200);
 	sensorStopAuton = true;
-	gyroDrive(50, 0.6, false, -45, 5);
+	gyroDrive(30, 0.6, false, -45, 5);
 	sensorStopAuton = false;
-	gyroDrive(23, 0.6, false, -45, 5);
+	gyroDrive(31, 0.6, false, -45, 5);
 	setRollerSpeeds(200,200);
 	setIntakeSpeed(200);
-	pros::delay(600);
+	pros::delay(500);
 	setIntakeSpeed(0);
 	setRollerSpeeds(0,0);
 	gyroDrive(55, -0.8, false, -45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        gyroDrive(97, 0.7, true, 0, 5);
+        gyroDrive(97, 0.7, true, 0, 10);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
@@ -45,12 +46,13 @@ void blueRight(){
 
 
 void blueLeft(){
-	gyroDrive(10, -0.4, false, 0, 5);
+	gyroDrive(30, -0.4, false, 0, 5);
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(27, 0.6, true, 45, 5);
+	gyroDrive(9,-0.4,false,45,5);
 	gyroTurn(45, 8, 1);
+	gyroDrive(10,-1,false,45,3);
 	setRollerSpeeds(0,-200);
 	pros::delay(500);
 	setRollerSpeeds(0,0);
@@ -58,9 +60,9 @@ void blueLeft(){
 	pros::delay(200);
 	setIntakeSpeed(200);
 	sensorStopAuton = true;
-	gyroDrive(50, 0.6, false, 45, 5);
+	gyroDrive(30, 0.6, false, 45, 5);
 	sensorStopAuton = false;
-	gyroDrive(23, 0.6, false, 45, 5);
+	gyroDrive(31, 0.6, false, 45, 5);
 	setRollerSpeeds(200,200);
 	setIntakeSpeed(200);
 	pros::delay(600);
@@ -69,7 +71,7 @@ void blueLeft(){
 	gyroDrive(55, -0.8, false, 45, 5);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        gyroDrive(97, -0.7, true, 0, 5);
+        gyroDrive(106, -0.7, true, 0, 10);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
@@ -82,7 +84,6 @@ void blueLeft(){
         gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);
         setRollerSpeeds(0,0);
-		xChassis->stop();
     }
 	chassisDriveModel->stop();
 }
