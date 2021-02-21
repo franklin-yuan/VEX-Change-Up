@@ -96,7 +96,7 @@ void gyroDrive(int cm, double speed, bool strafe, double targetAngle, double kP)
 
     error = targetAngle - gyro.get_heading();
     constrainedError = constrainAngle(error);
-
+    double slowSpeed = averageEncoderTicks > cmConversion-15/0.038 ? (speed-averageEncoderTicks/cmConversion)*200+80 : speed*200;
     if(strafe){
       double topLeftSpeed = speed*200 + constrainedError/360*200*kP;
       double bottomLeftSpeed = -speed*200 + constrainedError/360*200*kP;
