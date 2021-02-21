@@ -5,7 +5,7 @@ void redRight(){
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(4, -0.6, true, -45, 5);
+ 	gyroDrive(2, -0.6, true, -45, 5);
 	gyroTurn(-45, 8, 1);
 	gyroDrive(10,-1,false,-45,3);
 	setRollerSpeeds(0,-200);
@@ -17,26 +17,22 @@ void redRight(){
 	sensorStopAuton = true;
 	gyroDrive(30, 0.6, false, -45, 5);
 	sensorStopAuton = false;
-	gyroDrive(31, 0.6, false, -45, 5);
-	setRollerSpeeds(200,200);
 	setIntakeSpeed(200);
-	pros::delay(500);
-	setIntakeSpeed(0);
-	setRollerSpeeds(0,0);
+	gyroDrive(31, 0.6, false, -45, 5);
+	ejectCount(1,3000);
 	gyroDrive(55, -0.8, false, -45, 5);
+	setIntakeSpeed(0);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
         gyroDrive(97, 0.7, true, 0, 10);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
+		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
-        setIntakeSpeed(100);
-        setRollerSpeeds(200,200);
-        pros::delay(290);
-        setIntakeSpeed(0);
-        pros::delay(1500);
+        ejectCount(1,2000);
         gyroDrive(50, -0.7, false, 0, 5);
+		setIntakeSpeed(0);
         pros::delay(200);
         setRollerSpeeds(0,0);
     }
@@ -60,26 +56,22 @@ void redLeft(){
 	sensorStopAuton = true;
 	gyroDrive(30, 0.6, false, 45, 5);
 	sensorStopAuton = false;
-	gyroDrive(31, 0.6, false, 45, 5);
-	setRollerSpeeds(200,200);
 	setIntakeSpeed(200);
-	pros::delay(600);
-	setIntakeSpeed(0);
-	setRollerSpeeds(0,0);
+	gyroDrive(31, 0.6, false, 45, 5);
+	ejectCount(1,3000);
 	gyroDrive(55, -0.8, false, 45, 5);
+	setIntakeSpeed(0);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
         gyroDrive(106, -0.7, true, 0, 10);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
+		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
-        setIntakeSpeed(100);
-        setRollerSpeeds(200,200);
-        pros::delay(290);
-        setIntakeSpeed(0);
-        pros::delay(1500);
+        ejectCount(1,2000);
         gyroDrive(50, -0.7, false, 0, 5);
+		setIntakeSpeed(0);
         pros::delay(200);
         setRollerSpeeds(0,0);
     }

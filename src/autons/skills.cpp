@@ -131,7 +131,7 @@ void skills(){
     //scores 5th goal
     setIntakeSpeed(200);
     gyroDrive(40,0.6,false,-135,1);
-    ejectCount(2,5000);
+    ejectCount(1,5000);
     setRollerSpeeds(0,0);
     //goes back from goal
     gyroDrive(49,-0.6,false,-135,1);

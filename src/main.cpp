@@ -15,7 +15,7 @@
  */
 bool taskStarted = false;
 bool debugEnabled = false;
-bool skillsEnabled = true;
+bool skillsEnabled = false;
 bool testAuton = false;
 
 void initialize() {

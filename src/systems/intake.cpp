@@ -109,7 +109,7 @@ void ejectCount(int ballCount, int timeout){
 		}
 		pros::delay(50);
 	}
-	int delayTime = ballCount > 1 ? 400 : 200;
+	int delayTime = ballCount > 1 ? 400 : 300;
 	pros::delay(delayTime);
 	setRollerSpeeds(0,0);
 }
