@@ -5,10 +5,7 @@ void skills(){
     gyroDrive(5,-0.6,false,0,4);
     gyroTurn(-60,8,1);
     gyroDrive(10,0.6,false,-50,4);
-    setRollerSpeeds(200,0);
-    pros::delay(1000);
-    setRollerSpeeds(0,0);
-    pros::delay(100);
+    ejectCount(1,3000);
     gyroDrive(15,-0.7,false,-50,4);
     gyroTurn(180,8,1);
     //fold out intake
@@ -35,15 +32,13 @@ void skills(){
     setIntakeSpeed(0);
     //turns to first goal
     gyroTurn(45, 8, 1);
-    gyroDrive(50, 0.6, false, 45, 1);
-    setRollerSpeeds(200,200);
-    pros::delay(700);
     setIntakeSpeed(200);
-    pros::delay(1150);
+    gyroDrive(50, 0.6, false, 45, 1);
+    ejectCount(1,3000);
     setRollerSpeeds(0,0);
-    setIntakeSpeed(0);
     //drives back from first goal
     gyroDrive(35, -0.6, false, 45, 1);
+    setIntakeSpeed(0);
     gyroTurn(90, 8, 1);
     setRollerSpeeds(-200,-200);
     setIntakeSpeed(-200);
@@ -58,17 +53,16 @@ void skills(){
     gyroTurn(90, 8, 1);
     setRollerSpeeds(0,0);
     //drives toward second goal
-    gyroDrive(6,0.8,true,90,5);
+    gyroDrive(3,0.8,true,90,5);
     sensorStopAuton = false;
-    gyroDrive(35, 0.6, false, 90, 1);
     setIntakeSpeed(200);
-    setRollerSpeeds(200,200);
-    pros::delay(600);
-    setIntakeSpeed(0);
-    pros::delay(600);
+    gyroDrive(35, 0.6, false, 90, 1);
+
+    ejectCount(1,4000);
     setRollerSpeeds(0,0);
     //drives back from second goal
     gyroDrive(30,-0.6, false, 90, 1);
+    setIntakeSpeed(0);
     gyroTurn(180,8,1);
     setIntakeSpeed(200);
     setRollerSpeeds(-200,200);
@@ -84,22 +78,20 @@ void skills(){
     //drive foward to pick up third goal ball
     gyroDrive(80,0.5,false,169,1);
     gyroTurn(135, 8,1);
-    gyroDrive(26, -0.6, true, 135, 1);
+    gyroDrive(22, -0.6, true, 135, 1);
     //drives to third goal
     gyroDrive(35, 0.6, false, 135, 1);
     sensorStopAuton = false;
+    setIntakeSpeed(200);
     gyroDrive(35, 0.6, false, 135, 1);
     //setRollerSpeeds(0,0);
-    setIntakeSpeed(200);
-    setRollerSpeeds(200,200);
-    pros::delay(900);
-    setIntakeSpeed(0);
-    pros::delay(300);
+    ejectCount(1,4000);
     setRollerSpeeds(0,0);
     gyroDrive(27,-0.7,false,135,1);
+    setIntakeSpeed(0);
     gyroTurn(90,8,1);
     //turns to get ball for fourth goal
-    gyroDrive(20, -0.6, true, 90, 1);
+    gyroDrive(15, -0.6, true, 90, 1);
     setIntakeSpeed(200);
     setRollerSpeeds(200,200);
     gyroTurn(-180,8,1);
@@ -116,13 +108,10 @@ void skills(){
     sensorStopAuton = false;
     setIntakeSpeed(0);
     setRollerSpeeds(0,0);
+    setIntakeSpeed(200);
     gyroDrive(55, 0.6, false, 180, 1);
     //scores fourth goal
-    setRollerSpeeds(200,200);
-    pros::delay(700);
-    setIntakeSpeed(200);
-    pros::delay(200);
-    setRollerSpeeds(0,0);
+    ejectCount(1,4000);
     gyroDrive(30,-0.6,false,180,1);
     setIntakeSpeed(0);
     gyroTurn(0,8,1);
@@ -140,15 +129,13 @@ void skills(){
     gyroTurn(-135,8,1);
     sensorStopAuton = false;
     //scores 5th goal
-    gyroDrive(40,0.6,false,-135,1);
-    setRollerSpeeds(200,200);
     setIntakeSpeed(200);
-    pros::delay(900);
-    setIntakeSpeed(0);
-    pros::delay(150);
+    gyroDrive(40,0.6,false,-135,1);
+    ejectCount(2,5000);
     setRollerSpeeds(0,0);
     //goes back from goal
     gyroDrive(49,-0.6,false,-135,1);
+    setIntakeSpeed(0);
     setRollerSpeeds(-200,200);
     setIntakeSpeed(200);
     pros::delay(500);
@@ -168,15 +155,15 @@ void skills(){
     gyroDrive(80,0.6,false,0,5);
     gyroTurn(-90,8,1);
     sensorStopAuton = false;
-    gyroDrive(25,0.6,false,-90,1);
-    setIntakeSpeed(200);
-    setRollerSpeeds(200,200);
-    pros::delay(800);
-    setIntakeSpeed(0);
-    pros::delay(700);
+    gyroDrive(15,0.6,false,-90,1);
+    sensorStopAuton = false;
     setRollerSpeeds(0,0);
+    setIntakeSpeed(200);
+    gyroDrive(10,0.6,false,-90,1);
+    ejectCount(2,5000);
     //drives back from sixth goal
     gyroDrive(27,-0.8,false,-90,2);
+    setIntakeSpeed(0);
     sensorStopAuton = true;
     gyroTurn(0,8,1);
     gyroDrive(100,0.8,false,0,2);

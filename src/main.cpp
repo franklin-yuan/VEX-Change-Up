@@ -15,7 +15,7 @@
  */
 bool taskStarted = false;
 bool debugEnabled = false;
-bool skillsEnabled = false;
+bool skillsEnabled = true;
 bool testAuton = false;
 
 void initialize() {
@@ -77,7 +77,7 @@ void autonomous(){
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		skills();
+		ejectCount(2, 5000);
 	}else{
 		if(autonEnabled){
 			if(redAliance){

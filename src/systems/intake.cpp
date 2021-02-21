@@ -69,7 +69,7 @@ void intakeControl(){
 		currentState.incorrectBallCount = 0;
     }
 	//Discard
-	else if(controller.getDigital(ControllerDigital::down)){
+	else if(controller.getDigital(ControllerDigital::A)){
 		setIntakeSpeed(200);
 		setRollerSpeeds(-200, 200);
 		currentState.incorrectBallCount = 0;
@@ -92,6 +92,28 @@ void foldOut(){
 	setRollerSpeeds(0,0);
 }
 
+void ejectCount(int ballCount, int timeout){
+	int counter = ballCount;
+	uint32_t startTime = pros::millis();
+	bool sensorCovered = false;
+	setRollerSpeeds(200, 200);
+	while(counter > 0 && pros::millis()-startTime < timeout){
+		pros::lcd::print(0, "Counter: %d", counter);
+		if(currentState.ballTop){
+			sensorCovered = true;
+		}else{
+			if(sensorCovered){
+				counter--;
+				sensorCovered = false;
+			}
+		}
+		pros::delay(50);
+	}
+	int delayTime = ballCount > 1 ? 400 : 200;
+	pros::delay(delayTime);
+	setRollerSpeeds(0,0);
+}
+
 void intakeSensorStop(void*){
 	bool running = false;
 	while(true){
@@ -105,7 +127,7 @@ void intakeSensorStop(void*){
 			setRollerSpeeds(0, 200);
 			}else{
             	setIntakeSpeed(200);
-            	setRollerSpeeds(150, 200);
+            	setRollerSpeeds(100, 200);
        		 }
 		}else{
 			if(running){
