@@ -5,7 +5,7 @@ void redRight(){
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(2, -0.6, true, -45, 5);
+ 	gyroDrive(3, 0.6, true, -45, 5);
 	gyroTurn(-45, 8, 1);
 	gyroDrive(10,-1,false,-45,3);
 	setRollerSpeeds(0,-200);
@@ -19,7 +19,7 @@ void redRight(){
 	sensorStopAuton = false;
 	setIntakeSpeed(200);
 	gyroDrive(31, 0.6, false, -45, 5);
-	ejectCount(1,3000);
+	ejectCount(1,1000);
 	gyroDrive(55, -0.8, false, -45, 5);
 	setIntakeSpeed(0);
     if(doubleGoal){
@@ -30,7 +30,7 @@ void redRight(){
         pros::delay(100);
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
-        ejectCount(1,2000);
+        ejectCount(2,2500);
         gyroDrive(50, -0.7, false, 0, 5);
 		setIntakeSpeed(0);
         pros::delay(200);
@@ -58,18 +58,18 @@ void redLeft(){
 	sensorStopAuton = false;
 	setIntakeSpeed(200);
 	gyroDrive(31, 0.6, false, 45, 5);
-	ejectCount(1,3000);
+	ejectCount(1,2000);
 	gyroDrive(55, -0.8, false, 45, 5);
 	setIntakeSpeed(0);
     if(doubleGoal){
         gyroTurn(0, 8, 1);
-        gyroDrive(106, -0.7, true, 0, 10);
+        gyroDrive(108, -0.7, true, 0, 10);
         pros::delay(100);
         gyroTurn(0, 8, 1);
         pros::delay(100);
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
-        ejectCount(1,2000);
+        ejectCount(2,2500);
         gyroDrive(50, -0.7, false, 0, 5);
 		setIntakeSpeed(0);
         pros::delay(200);
@@ -79,7 +79,7 @@ void redLeft(){
 }
 
 void redLeftTriple(){
-    gyroDrive(10, -1, false, 0, 5);
+    gyroDrive(30, -1, false, 0, 5);
 	chassisDriveModel->strafeVector(-0.4, 0.6);
 	pros::delay(500);
 	xChassis->stop();
@@ -87,16 +87,13 @@ void redLeftTriple(){
 	pros::delay(350);
 	setRollerSpeeds(0,0);
 	foldOut();
- 	gyroDrive(18, 1, true, 45, 3);
 	gyroTurn(45, 8, 1);
 	setIntakeSpeed(200);
+	sensorStopAuton = true;
 	gyroDrive(45, 0.9, false, 45, 3);
-	setRollerSpeeds(200,200);
-	setIntakeSpeed(0);
-	gyroDrive(32, 0.9, false, 45, 3);
-	pros::delay(450);
-	setRollerSpeeds(0,0);
-	setIntakeSpeed(0);
+	sensorStopAuton = false;
+	gyroDrive(12, 0.9, false, 45, 3);
+	ejectCount(1,500);
 	gyroDrive(55, -1, false, 45, 3);
 	gyroTurn(0, 8, 1);
 	sensorStopAuton = true;
@@ -106,29 +103,23 @@ void redLeftTriple(){
 	gyroTurn(0, 8, 1);
 	pros::delay(100);
 	gyroDrive(40, 1, false, 0, 3);
-	setIntakeSpeed(200);
-	setRollerSpeeds(200,200);
-	pros::delay(290);
-	setIntakeSpeed(0);
-	pros::delay(550);
+	ejectCount(1,800);
 	setIntakeSpeed(-100);
 	gyroDrive(15, -1, false, 0, 3);
 	setIntakeSpeed(0);
 	gyroDrive(15, -1, false, 0, 1);
 	pros::delay(200);
-	setRollerSpeeds(0,0);
 	gyroTurn(0,8,1);
 	gyroDrive(93, -1, true, 0, 3);
 	gyroTurn(-45, 8, 1);
-	setIntakeSpeed(200);                                                                                 
+	sensorStopAuton = true;                                                                   
 	gyroDrive(45, 1, false, -45, 3);
 	pros::delay(200);		
-	setIntakeSpeed(0);
-	setRollerSpeeds(200, 200);
-	gyroDrive(35, 1, false, -45, 3);
-	pros::delay(1450);
+	gyroDrive(15, 1, false, -45, 3);
+	sensorStopAuton = false;
+	gyroDrive(20,1,false,-45,3);
+	ejectCount(1,1000);
 	gyroDrive(25,-1,false,-45,5);
-	setRollerSpeeds(0, 0);
 	chassisDriveModel->stop();
 }
 

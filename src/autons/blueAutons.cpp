@@ -5,7 +5,7 @@ void blueRight(){
 	chassisDriveModel->strafeVector(0.4, -0.6);
 	pros::delay(500);
 	xChassis->stop();
- 	gyroDrive(2, -0.6, true, -45, 5);
+ 	gyroDrive(3, 0.6, true, -45, 5);
 	gyroTurn(-45, 8, 1);
 	gyroDrive(10,-1,false,-45,3);
 	setRollerSpeeds(0,-200);
@@ -19,7 +19,7 @@ void blueRight(){
 	sensorStopAuton = false;
 	setIntakeSpeed(200);
 	gyroDrive(31, 0.6, false, -45, 5);
-	ejectCount(1,2000);
+	ejectCount(1,1000);
 	pros::delay(500);
 	setIntakeSpeed(0);
 	setRollerSpeeds(0,0);
@@ -32,7 +32,7 @@ void blueRight(){
         pros::delay(100);
         gyroDrive(50, 0.7, false, 0, 5);
         setIntakeSpeed(100);
-        ejectCount(1,3000);
+        ejectCount(2,2500);
         gyroDrive(50, -0.7, false, 0, 5);
 		setIntakeSpeed(0);
         pros::delay(200);
@@ -62,7 +62,7 @@ void blueLeft(){
 	sensorStopAuton = false;
 	setIntakeSpeed(200);
 	gyroDrive(31, 0.6, false, 45, 5);
-	ejectCount(2,2000);
+	ejectCount(1,1000);
 	setIntakeSpeed(0);
 	setRollerSpeeds(0,0);
 	gyroDrive(55, -0.8, false, 45, 5);
@@ -74,7 +74,7 @@ void blueLeft(){
         pros::delay(100);
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
-        ejectCount(2,2000);
+        ejectCount(2,2500);
 		setIntakeSpeed(0);
         gyroDrive(50, -0.7, false, 0, 5);
         pros::delay(200);

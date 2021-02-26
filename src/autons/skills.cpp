@@ -5,7 +5,7 @@ void skills(){
     gyroDrive(5,-0.6,false,0,4);
     gyroTurn(-60,8,1);
     gyroDrive(10,0.6,false,-50,4);
-    ejectCount(1,3000);
+    ejectCount(1,1000);
     gyroDrive(15,-0.7,false,-50,4);
     gyroTurn(180,8,1);
     //fold out intake
@@ -34,7 +34,7 @@ void skills(){
     gyroTurn(45, 8, 1);
     setIntakeSpeed(200);
     gyroDrive(50, 0.6, false, 45, 1);
-    ejectCount(1,3000);
+    ejectCount(1,1000);
     setRollerSpeeds(0,0);
     //drives back from first goal
     gyroDrive(35, -0.6, false, 45, 1);
@@ -58,7 +58,7 @@ void skills(){
     setIntakeSpeed(200);
     gyroDrive(35, 0.6, false, 90, 1);
 
-    ejectCount(1,4000);
+    ejectCount(1,2000);
     setRollerSpeeds(0,0);
     //drives back from second goal
     gyroDrive(30,-0.6, false, 90, 1);
@@ -85,7 +85,7 @@ void skills(){
     setIntakeSpeed(200);
     gyroDrive(35, 0.6, false, 135, 1);
     //setRollerSpeeds(0,0);
-    ejectCount(1,4000);
+    ejectCount(1,2000);
     setRollerSpeeds(0,0);
     gyroDrive(27,-0.7,false,135,1);
     setIntakeSpeed(0);
@@ -111,7 +111,7 @@ void skills(){
     setIntakeSpeed(200);
     gyroDrive(55, 0.6, false, 180, 1);
     //scores fourth goal
-    ejectCount(1,4000);
+    ejectCount(1,1000);
     gyroDrive(30,-0.6,false,180,1);
     setIntakeSpeed(0);
     gyroTurn(0,8,1);
@@ -131,7 +131,7 @@ void skills(){
     //scores 5th goal
     setIntakeSpeed(200);
     gyroDrive(40,0.6,false,-135,1);
-    ejectCount(1,5000);
+    ejectCount(1,2000);
     setRollerSpeeds(0,0);
     //goes back from goal
     gyroDrive(49,-0.6,false,-135,1);
@@ -160,7 +160,7 @@ void skills(){
     setRollerSpeeds(0,0);
     setIntakeSpeed(200);
     gyroDrive(10,0.6,false,-90,1);
-    ejectCount(2,5000);
+    ejectCount(2,3000);
     //drives back from sixth goal
     gyroDrive(27,-0.8,false,-90,2);
     setIntakeSpeed(0);

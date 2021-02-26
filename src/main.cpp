@@ -14,9 +14,9 @@
  * to keep execution time for this mode under a few seconds.
  */
 bool taskStarted = false;
-bool debugEnabled = false;
+bool debugEnabled = true;
 bool skillsEnabled = false;
-bool testAuton = false;
+bool testAuton = true;
 
 void initialize() {
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
@@ -77,7 +77,7 @@ void autonomous(){
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		ejectCount(2, 5000);
+		redLeftTriple();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
