@@ -5,7 +5,7 @@ void skills(){
     gyroDrive(5,-0.6,false,0,4);
     gyroTurn(-60,8,1);
     gyroDrive(10,0.6,false,-50,4);
-    ejectCount(1,1000);
+    ejectCount(1,2000);
     gyroDrive(15,-0.7,false,-50,4);
     gyroTurn(180,8,1);
     //fold out intake
@@ -161,16 +161,18 @@ void skills(){
     setIntakeSpeed(200);
     gyroDrive(10,0.6,false,-90,1);
     ejectCount(2,3000);
+    pros::delay(200);
     //drives back from sixth goal
     gyroDrive(27,-0.8,false,-90,2);
     setIntakeSpeed(0);
     sensorStopAuton = true;
     gyroTurn(0,8,1);
     gyroDrive(100,0.8,false,0,2);
-    gyroTurn(-90,8,1);
-    gyroDrive(23,-0.8,true,-90,2);
-    gyroDrive(40,0.8,false,-90,2);
+    gyroTurn(-53,8,1);
     sensorStopAuton = false;
+    gyroDrive(50,0.9,false,-53,5);
+    ejectCount(1,2000);
+    gyroDrive(40,-0.9,false,-53,5);
 
 
 
