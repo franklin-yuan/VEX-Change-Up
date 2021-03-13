@@ -75,6 +75,10 @@ void intakeControl(){
 		currentState.incorrectBallCount = 0;
 	}
 	//Stop
+	else if(controller.getDigital(ControllerDigital::up)){
+		setRollerSpeeds(200, 0);
+		currentState.incorrectBallCount = 0;
+	}
 	else{
 		setIntakeSpeed(0);
 		setRollerSpeeds(0, 0);
