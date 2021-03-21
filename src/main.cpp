@@ -15,8 +15,8 @@
  */
 bool taskStarted = false;
 bool debugEnabled = true;
-bool skillsEnabled = true;
-bool testAuton = false;
+bool skillsEnabled = false;
+bool testAuton = true;
 
 void initialize() {
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
