@@ -77,7 +77,7 @@ void autonomous(){
 		skills();
 	}else if(testAuton){
 		//WHATEVER AUTON TO TEST
-		blueLeftTriple();
+		redLeftTriple();
 	}else{
 		if(autonEnabled){
 			if(redAliance){
