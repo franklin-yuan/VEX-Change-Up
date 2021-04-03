@@ -33,7 +33,9 @@ void blueRight(){
         gyroDrive(50, 0.7, false, 0, 5);
         setIntakeSpeed(100);
         ejectCount(2,2500);
+		setRollerSpeeds(-200,-200);
         gyroDrive(50, -0.7, false, 0, 5);
+		setRollerSpeeds(0,0);
 		setIntakeSpeed(0);
         pros::delay(200);
         setRollerSpeeds(0,0);
@@ -75,8 +77,10 @@ void blueLeft(){
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
         ejectCount(2,2500);
+		setRollerSpeeds(-200,-200);
 		setIntakeSpeed(0);
         gyroDrive(50, -0.7, false, 0, 5);
+		setRollerSpeeds(0,0);
         pros::delay(200);
         setRollerSpeeds(0,0);
     }
@@ -171,7 +175,9 @@ void blueRightTriple(){
 	gyroDrive(15, 1, false, 45, 3);
 	sensorStopAuton = false;
 	gyroDrive(20,1,false,45,3);
+	setIntakeSpeed(200);
 	ejectCount(1,1000);
+	setIntakeSpeed(0);
 	gyroDrive(25,-1,false,45,5);
 	chassisDriveModel->stop();
 }

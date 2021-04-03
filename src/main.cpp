@@ -14,9 +14,9 @@
  * to keep execution time for this mode under a few seconds.
  */
 bool taskStarted = false;
-bool debugEnabled = true;
-bool skillsEnabled = false;
-bool testAuton = true;
+bool debugEnabled = false;
+bool skillsEnabled = true;
+bool testAuton = false;
 
 void initialize() {
 	chassisDriveModel->setBrakeMode(AbstractMotor::brakeMode::brake);
