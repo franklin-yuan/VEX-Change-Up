@@ -1,6 +1,6 @@
 #include "main.h"
 
-#define ballPresentValue 2000
+#define ballPresentValue 1500
 #define opticalBallPresent 200
 #define opticalBlue 220
 #define opticalRed 310

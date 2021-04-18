@@ -9,7 +9,7 @@ void redRight(){
 	gyroTurn(-45, 8, 1);
 	gyroDrive(10,-1,false,-45,3);
 	setRollerSpeeds(0,-200);
-	pros::delay(500);
+	pros::delay(600);
 	setRollerSpeeds(0,0);
 	foldOut();
 	pros::delay(200);
@@ -31,8 +31,9 @@ void redRight(){
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
         ejectCount(2,2500);
+		gyroDrive(30, -0.7, false, 0, 5);
+		gyroDrive(10,-1,true,0,5);
 		setRollerSpeeds(-200,-200);
-        gyroDrive(50, -0.7, false, 0, 5);
 		setRollerSpeeds(0,0);
 		setIntakeSpeed(0);
         pros::delay(200);
@@ -50,7 +51,7 @@ void redLeft(){
 	gyroTurn(45, 8, 1);
 	gyroDrive(10,-1,false,45,3);
 	setRollerSpeeds(0,-200);
-	pros::delay(500);
+	pros::delay(600);
 	setRollerSpeeds(0,0);
 	foldOut();
 	pros::delay(200);
@@ -72,8 +73,9 @@ void redLeft(){
 		setIntakeSpeed(200);
         gyroDrive(50, 0.7, false, 0, 5);
         ejectCount(2,2500);
+		gyroDrive(30, -0.7, false, 0, 5);
+		gyroDrive(10,1,true,0,5);
 		setRollerSpeeds(-200,-200);
-        gyroDrive(50, -0.7, false, 0, 5);
 		setRollerSpeeds(0,0);
 		setIntakeSpeed(0);
         pros::delay(200);
@@ -111,15 +113,15 @@ void redLeftTriple(){
 	setIntakeSpeed(-100);
 	gyroDrive(15, -1, false, 0, 3);
 	setIntakeSpeed(0);
-	gyroDrive(50, -1, false, 0, 1);
+	gyroDrive(40, -1, false, 0, 1);
 	pros::delay(175);
 	gyroTurn(0,8,1);
-	gyroDrive(63, -1, true, 0, 3);
+	gyroDrive(68, -1, true, 0, 3);
 	gyroTurn(-45, 8, 1);
 	sensorStopAuton = true;                                                                   
 	gyroDrive(45, 1, false, -45, 3);
 	pros::delay(175);		
-	gyroDrive(40 , 1, false, -45, 3);
+	gyroDrive(60 , 1, false, -45, 3);
 	sensorStopAuton = false;
 	gyroDrive(4,1,false,-45,3);
 	ejectCount(1,1000);
